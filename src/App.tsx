@@ -18,6 +18,7 @@ import AdminProductos from './paginas/AdminProductos';
 import AdminUsuarios from './paginas/AdminUsuarios';
 import AdminMensajes from './paginas/AdminMensajes';
 import AdminPedidos from './paginas/AdminPedidos';
+import MensajesCliente from './paginas/MensajesCliente';
 
 import type { Usuario } from './tipos/Usuario';
 import 'bootstrap/dist/css/bootstrap.min.css';
@@ -108,6 +109,15 @@ function App() {
           
           <Route path="/login" element={<Login setUsuarioLogueado={setUsuarioLogueado} />} />
           <Route path="/registro" element={<Registro />} />
+
+          <Route
+            path="/mensajes"
+            element={
+              usuarioLogueado && usuarioLogueado.rol === 'CLIENTE'
+                ? <MensajesCliente />
+                : <Navigate to="/login" replace />
+            }
+          />
 
           <Route 
             path="/admin" 

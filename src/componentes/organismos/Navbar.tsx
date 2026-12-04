@@ -45,6 +45,12 @@ function Navbar({ usuarioLogueado, onCerrarSesion }: NavbarProps) {
             <Link className="nav-link text-white" to="/donde-encontrarnos" onClick={cerrarMenu}>Dónde Encontrarnos</Link>
 
             
+            {usuarioLogueado && usuarioLogueado.rol === 'CLIENTE' && (
+              <Link className="nav-link text-white" to="/mensajes" onClick={cerrarMenu}>
+                Mensajes
+              </Link>
+            )}
+
             {usuarioLogueado && usuarioLogueado.rol === 'ADMIN' && (
               <Link className="nav-link text-warning fw-bold" to="/admin" onClick={cerrarMenu}>
                 Panel Admin
